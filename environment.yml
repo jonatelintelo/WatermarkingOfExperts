@@ -1,0 +1,18 @@
+# The environment the pipeline was tested with on OLMoE-1B-7B-0125-Instruct and DeepSeek-V2-Lite-Chat (NVIDIA GH200 and
+# x86 GPUs alike: conda-forge builds torch and flash-attn for both, so nothing is compiled).
+#   conda env create -f environment.yml
+# woe/patches.py was checked against exactly these versions; another transformers version may need other patches.
+name: woe
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - cuda-version=12.6
+  - pytorch=2.6.0=cuda126*
+  - flash-attn=2.7.4
+  - transformers=4.57.6
+  - peft=0.19.1
+  - accelerate=1.14.0
+  - datasets=4.0.0
+  - numpy=2.2.6
+  - requests
